@@ -1,0 +1,8 @@
+node_modules
+.next
+.git
+*.sql
+parse-wordpress-sql.js
+extract-content.js
+wordpress-content.json
+portfolio-content.json

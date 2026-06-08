@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: Consolas, "Courier New", monospace;
+  --font-sans: Consolas, "Courier New", monospace;
+  --font-heading: var(--font-share-tech), Consolas, monospace;
+
+  /* Bump body text sizes — leaves text-2xl and up (headings) untouched */
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.375rem;
+}
+
+/* Terminal / phosphor aesthetic — near-black with a faint green CRT vignette */
+@layer base {
+  html {
+    background-color: #07090a;
+    color-scheme: dark;
+  }
+  body {
+    background-color: #07090a;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(34, 197, 94, 0.06), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 50% 100%, rgba(34, 197, 94, 0.04), transparent 70%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-size: var(--text-base);
+  }
+}
+
+/* Pop-in animation — used for staggered entrance on the homepage right column */
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+    filter: blur(6px);
+  }
+  60% {
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.animate-pop-in {
+  animation: pop-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.15s; }
+.stagger-3 { animation-delay: 0.25s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.55s; }
+.stagger-6 { animation-delay: 0.7s; }
+.stagger-7 { animation-delay: 0.85s; }
+
+/* Glow on hover for project links */
+.project-link {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s, text-shadow 0.3s;
+}
+.project-link:hover {
+  transform: translateX(6px);
+  text-shadow: 0 0 18px rgba(74, 222, 128, 0.55);
+}
+.project-link:hover .project-arrow {
+  transform: translateX(2px);
+}
+.project-arrow {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop-in,
+  .project-link,
+  .project-arrow {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Custom prose styles for project content */
+.prose {
+  @apply text-gray-300;
+}
+
+.prose p {
+  @apply mb-4;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  @apply text-white font-bold mb-4 mt-8;
+}
+
+.prose h2 {
+  @apply text-3xl;
+}
+
+.prose h3 {
+  @apply text-2xl;
+}
+
+.prose ul,
+.prose ol {
+  @apply list-disc list-inside mb-4 space-y-2;
+}
+
+.prose li {
+  @apply text-gray-300;
+}
+
+.prose strong {
+  @apply text-white font-semibold;
+}
+
+.prose em {
+  @apply italic;
+}
+
+.prose a {
+  @apply text-green-400 hover:text-green-300 underline;
+}
+
+.prose code {
+  @apply bg-gray-900 text-green-300 px-2 py-1 rounded text-sm;
+}
+
+.prose blockquote {
+  @apply border-l-4 border-green-600 pl-4 italic text-gray-400 my-4;
+}
